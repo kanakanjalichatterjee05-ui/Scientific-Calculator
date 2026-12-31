@@ -1,0 +1,88 @@
+/* =========================================================
+   animations.css – transitions, keyframes and reduced motion.
+   Everything is lightweight (opacity and transform only).
+   ========================================================= */
+
+/* ---------- Transitions ---------- */
+.btn, .key, .tab, .seg__btn, .nav-item, .bottom-nav__item, .card--link, .input, .textarea, .select,
+.pipeline__step, .history-item--button {
+  transition: transform 0.16s var(--ease), background-color 0.2s ease, border-color 0.2s ease,
+              box-shadow 0.25s ease, filter 0.2s ease, color 0.2s ease;
+}
+.btn:hover, .card--link:hover, .key:hover { transform: translateY(-2px); }
+.btn:active, .key:active, .bottom-nav__item:active, .tab:active { transform: scale(0.96); }
+.sidebar { transition: transform 0.3s var(--ease), visibility 0.3s; }
+[data-tooltip]::after { transition: opacity 0.15s ease; }
+
+/* ---------- Keyframes ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.0); }
+  50%      { box-shadow: 0 0 18px 2px rgba(34, 211, 238, 0.45); }
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(0, -2%, 0) scale(1.06); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+/* ---------- Where the animations are used ---------- */
+.view.view--enter { animation: fade-up 0.4s var(--ease) both; }
+.tabpanel.is-entering { animation: fade-in 0.25s ease both; }
+.card, .solution-card, .insight-card, .step, .history-item { animation: fade-up 0.35s var(--ease) both; }
+.toast { animation: slide-in-right 0.3s var(--ease) both; }
+.spinner { animation: spin 0.8s linear infinite; }
+.pipeline__step[data-state="active"] { animation: glow-pulse 1.6s ease-in-out infinite; }
+.brand__mark { animation: glow-pulse 4s ease-in-out infinite; }
+body::before { animation: drift 24s ease-in-out infinite alternate; }
+
+/* Skeleton shimmer for content that is loading */
+.skeleton {
+  min-height: 1.2rem; border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--key-num-bg) 25%, var(--key-fn-bg) 50%, var(--key-num-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* ---------- Reduced motion ----------
+   Applies when the device asks for it OR the user picks "Reduce motion"
+   in My Workspace → Preferences (html[data-motion="reduce"]). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover, .card--link:hover, .key:hover { transform: none; }
+  .spinner { animation: none; border-top-color: var(--border-strong); border-right-color: var(--cyan); }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion="reduce"] .btn:hover,
+html[data-motion="reduce"] .card--link:hover,
+html[data-motion="reduce"] .key:hover { transform: none; }
+html[data-motion="reduce"] .spinner { animation: none; border-top-color: var(--border-strong); border-right-color: var(--cyan); }
